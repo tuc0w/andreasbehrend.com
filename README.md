@@ -2,4 +2,4 @@
 
 It is accessible on  [andreasbehrend.com](https://andreasbehrend.com), [andreasbehrend.dev](https://andreasbehrend.dev) & [andreasbehrend.xyz](https://andreasbehrend.xyz)
 
-![deploy](https://github.com/tuc0w/andreasbehrend.com/workflows/deploy/badge.svg?branch=main)
+![Docker](https://github.com/tuc0w/andreasbehrend.com/actions/workflows/docker.yml/badge.svg?branch=main)

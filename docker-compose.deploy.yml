@@ -1,0 +1,19 @@
+# Uses the caddy-docker-proxy and watchtower containers already running
+# from the andreasbehrend.space deployment (shared external "caddy" network).
+services:
+  web:
+    image: ${APP_IMAGE:-ghcr.io/tuc0w/andreasbehrend.com:latest}
+    container_name: andreasbehrend-com
+    labels:
+      - caddy=${SITE_DOMAIN:-example.com}
+      - caddy.reverse_proxy={{upstreams 80}}
+      - caddy_ingress_network=caddy
+      - com.centurylinklabs.watchtower.enable=true
+    networks:
+      - caddy
+    restart: unless-stopped
+
+networks:
+  caddy:
+    name: caddy
+    external: true

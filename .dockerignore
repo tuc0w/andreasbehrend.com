@@ -1,0 +1,12 @@
+# .git stays in the context: Hugo's enableGitInfo needs it.
+.gitignore
+.vscode
+.github
+
+public
+.hugo_build.lock
+
+Dockerfile
+docker-compose*.yml
+.env*
+README.md
