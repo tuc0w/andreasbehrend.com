@@ -17,7 +17,7 @@ Naegelestraße 16
 ## Kontakt
 
 ```
-Telefon: 015678 349841
+Telefon: 0176 209 450 57
 E-Mail: hi [at] andreasbehrend.dev
 ```
 
