@@ -107,14 +107,22 @@ disableHugoGeneratorInject = false
         identifier = "about"
         name       = "/about"
         url        = "about/"
+        weight     = 10
+    [[menu.main]]
+        identifier = "moodrocket"
+        name       = "/moodrocket"
+        url        = "moodrocket/"
+        weight     = 20
     [[menu.main]]
         identifier = "uses"
         name       = "/uses"
         url        = "uses/"
+        weight     = 30
     [[menu.main]]
         identifier = "impressum"
         name       = "/impressum"
         url        = "impressum/"
+        weight     = 40
     # [[menu.main]]
     #     identifier = "posts"
     #     name       = "/posts"
