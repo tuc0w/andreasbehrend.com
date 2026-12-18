@@ -1,0 +1,16 @@
+---
+import { Image } from "astro:assets";
+import portrait from "../assets/images/andreas.jpg";
+import SocialLinks from "../components/SocialLinks.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout>
+  <main>
+    <Image src={portrait} alt="Portrait" class="circle" width={512} loading="eager" fetchpriority="high" />
+    <h1>{SITE_TITLE}</h1>
+    <p>{SITE_DESCRIPTION}</p>
+    <SocialLinks />
+  </main>
+</BaseLayout>
