@@ -4,7 +4,7 @@ export const SITE_DESCRIPTION =
 export const SITE_KEYWORDS =
   "senior software developer, senior software architect, indie game developer, andreas behrend, php, python, dart, flutter, unity, c#, c sharp";
 
-export const LOGO_TEXT = "tuc0w@hello-friend$";
+export const LOGO_TEXT = "/home";
 
 export const MENU = [
   { name: "/about", url: "/about/" },
