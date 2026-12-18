@@ -1,0 +1,82 @@
+---
+import { LOGO_TEXT, MENU } from "../consts";
+
+const { pathname } = Astro.url;
+---
+
+<header class="header">
+  <div class="header__inner">
+    <a href="/" class="logo" aria-label="Startseite">
+      <span class="logo__mark">&gt;</span>
+      <span class="logo__text">{LOGO_TEXT}</span>
+      <span class="logo__cursor"></span>
+    </a>
+
+    <div class="header__right">
+      <nav class="menu" id="menu" aria-label="Hauptmenü">
+        <ul class="menu__inner">
+          {
+            MENU.map(({ name, url }) => (
+              <li>
+                <a href={url} aria-current={pathname === url ? "page" : undefined}>
+                  {name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <button type="button" class="menu-trigger" aria-controls="menu" aria-expanded="false" aria-label="Menü">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="theme-toggle" aria-pressed="true" aria-label="Dunkles Design">
+        <svg width="24" height="24" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M22 41C32.4934 41 41 32.4934 41 22C41 11.5066 32.4934 3 22 3C11.5066 3 3 11.5066 3 22C3 32.4934 11.5066 41 22 41ZM7 22C7 13.7157 13.7157 7 22 7V37C13.7157 37 7 30.2843 7 22Z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLElement>(".menu")!;
+  const trigger = document.querySelector<HTMLButtonElement>(".menu-trigger")!;
+
+  const setMenu = (open: boolean) => {
+    menu.classList.toggle("open", open);
+    trigger.setAttribute("aria-expanded", String(open));
+  };
+
+  trigger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.classList.contains("open")) {
+      setMenu(false);
+      trigger.focus();
+    }
+  });
+
+  const themeToggle = document.querySelector<HTMLButtonElement>(".theme-toggle")!;
+  const themeColor = document.querySelector<HTMLMetaElement>("meta[name=theme-color]")!;
+
+  const syncTheme = () => {
+    const dark = document.body.classList.contains("dark-theme");
+    themeToggle.setAttribute("aria-pressed", String(dark));
+    themeColor.content = dark ? "#252627" : "#fafafa";
+    return dark;
+  };
+
+  syncTheme();
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark-theme");
+    const dark = syncTheme();
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {
+      // Speicher gesperrt: Die Wahl gilt dann nur für diese Seite.
+    }
+  });
+</script>

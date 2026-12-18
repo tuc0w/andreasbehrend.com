@@ -1,0 +1,50 @@
+---
+import { render } from "astro:content";
+import Age from "../components/Age.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPages } from "../utils/pages";
+
+export async function getStaticPaths() {
+  const pages = await getPages();
+  return pages.map((page, index) => ({
+    params: { page: page.id },
+    props: { page, previous: pages[index - 1], next: pages[index + 1] },
+  }));
+}
+
+const { page, previous, next } = Astro.props;
+const { title, description, date } = page.data;
+const { Content } = await render(page);
+---
+
+<BaseLayout title={title} description={description} date={date}>
+  <main class="post">
+    <article>
+      <h1 class="post-title"><a href={Astro.url.pathname}>{title}</a></h1>
+      <div class="post-content">
+        <Content components={{ Age }} />
+      </div>
+    </article>
+
+    <hr />
+
+    <nav class="pagination" aria-label="Weitere Seiten">
+      {
+        previous && (
+          <a class="button" href={`/${previous.id}/`} rel="prev">
+            <span aria-hidden="true">←</span>
+            <span class="button__text">{previous.data.title}</span>
+          </a>
+        )
+      }
+      {
+        next && (
+          <a class="button" href={`/${next.id}/`} rel="next">
+            <span class="button__text">{next.data.title}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        )
+      }
+    </nav>
+  </main>
+</BaseLayout>

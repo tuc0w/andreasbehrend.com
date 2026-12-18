@@ -4,7 +4,7 @@
 	try_files {path} {path}/
 	file_server
 
-	# Serve Hugo's 404 page with a real 404 status.
+	# Serve Astro's 404 page with a real 404 status.
 	handle_errors 404 {
 		rewrite * /404.html
 		file_server

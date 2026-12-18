@@ -1,0 +1,12 @@
+---
+import { yearsSince } from "../utils/age";
+
+interface Props {
+  birthday: string;
+  /** Alter, ab dem gezählt wird, zum Beispiel 14 für „seit dem 14. Lebensjahr“. */
+  since?: number;
+}
+
+const { birthday, since = 0 } = Astro.props;
+---
+{yearsSince(birthday) - since}

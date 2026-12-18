@@ -1,0 +1,14 @@
+---
+import Meteor from "../icons/meteor.svg";
+import Terminal from "../icons/terminal.svg";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="404" description="Diese Seite wurde nicht gefunden." noindex>
+  <main>
+    <p><Meteor class="icon icon--large" aria-hidden="true" /></p>
+    <h1>404</h1>
+    <p>Oops, Seite nicht gefunden ...</p>
+    <p><a href="/" class="plain"><Terminal class="icon" aria-hidden="true" /> Zur Startseite</a></p>
+  </main>
+</BaseLayout>
